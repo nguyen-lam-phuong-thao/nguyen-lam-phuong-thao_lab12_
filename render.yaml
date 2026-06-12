@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: coffeeholic-backend
+    env: docker
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: APP_NAME
+        value: Coffeeholic Backend
+      - key: DATA_DIR
+        value: /app/data
+      - key: SIMILARITY_THRESHOLD
+        value: "0.65"
+      - key: MAX_RESULTS
+        value: "3"
+      - key: SEED_COUNT
+        value: "5"
+      - key: ALLOWED_ORIGINS
+        value: https://your-frontend-domain.example
