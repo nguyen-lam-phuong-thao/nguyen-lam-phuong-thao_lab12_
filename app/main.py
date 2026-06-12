@@ -1,9 +1,12 @@
 from __future__ import annotations
 
 from contextlib import asynccontextmanager
+from pathlib import Path
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 
 from app.api.feedback import router as feedback_router
 from app.api.health import router as health_router
@@ -44,6 +47,7 @@ async def lifespan(app: FastAPI):
 
 def create_app() -> FastAPI:
     settings = get_settings()
+    project_dir = Path(__file__).resolve().parents[1]
     app = FastAPI(title=settings.app_name, lifespan=lifespan)
     app.add_middleware(
         CORSMiddleware,
@@ -52,6 +56,16 @@ def create_app() -> FastAPI:
         allow_methods=["*"],
         allow_headers=["*"],
     )
+    app.mount(
+        "/frontend",
+        StaticFiles(directory=project_dir / "frontend"),
+        name="frontend",
+    )
+
+    @app.get("/", include_in_schema=False)
+    def serve_index() -> FileResponse:
+        return FileResponse(project_dir / "index.html")
+
     app.include_router(health_router)
     app.include_router(seed_cafes_router)
     app.include_router(recommend_router)

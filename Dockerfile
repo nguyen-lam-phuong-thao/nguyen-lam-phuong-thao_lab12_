@@ -29,6 +29,8 @@ RUN addgroup --system appgroup \
 COPY --from=builder /opt/venv /opt/venv
 COPY app ./app
 COPY data ./data
+COPY frontend ./frontend
+COPY index.html ./index.html
 
 RUN chown -R appuser:appgroup /app
 USER appuser
