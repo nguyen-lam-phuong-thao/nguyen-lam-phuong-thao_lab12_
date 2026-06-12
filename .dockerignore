@@ -15,7 +15,6 @@ env/
 .ruff_cache/
 tests/
 spec/
-frontend/
 scripts/
 .local/
 *.log
