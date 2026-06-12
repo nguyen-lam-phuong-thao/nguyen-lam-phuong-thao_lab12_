@@ -30,6 +30,7 @@ COPY --from=builder /opt/venv /opt/venv
 COPY app ./app
 COPY data ./data
 
+RUN chown -R appuser:appgroup /app
 USER appuser
 
 EXPOSE 8000
